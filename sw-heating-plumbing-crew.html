@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SW Heating & Plumbing Crew Ltd | Gas Safe Engineers | South London</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #F7F4F0;
+  --bg-dark: #111014;
+  --accent: #C85A08;
+  --accent-h: #A84806;
+  --accent-2: #FFF3EA;
+  --text: #1C1915;
+  --text-mid: #48433D;
+  --text-muted: #8A837B;
+  --border: #E8E2DA;
+  --radius: 6px;
+  --font-head: 'Hanken Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --max: 1160px;
+  --nav-h: 70px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* ─── SCROLL ANIMATION BASE ─── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(.16,1,.3,1), transform 0.65s cubic-bezier(.16,1,.3,1);
+}
+.fade-up.in { opacity: 1; transform: none; }
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.fade-in.in { opacity: 1; }
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.slide-left.in { opacity: 1; transform: none; }
+
+/* Stagger delays */
+.s1 { transition-delay: 0s !important; }
+.s2 { transition-delay: 0.08s !important; }
+.s3 { transition-delay: 0.16s !important; }
+.s4 { transition-delay: 0.24s !important; }
+.s5 { transition-delay: 0.32s !important; }
+.s6 { transition-delay: 0.40s !important; }
+
+/* ─── EMERGENCY BAR ─── */
+.ebar {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: .86rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.ebar a { color: #fff; text-decoration: none; font-weight: 700; }
+.ebar .dot { margin: 0 10px; opacity: .4; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+}
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-text {
+  font-family: var(--font-head);
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.logo-text span { display: block; font-size: .7rem; font-weight: 500; color: var(--text-muted); }
+.nav-links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin-left: auto;
+}
+.nav-links a { font-size: .88rem; font-weight: 500; color: var(--text-mid); text-decoration: none; transition: color .15s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: var(--accent-h); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 100px 24px 80px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(200,90,8,.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(200,90,8,.07) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(17,16,20,.15) 0%, rgba(17,16,20,.05) 100%);
+}
+.hero-inner {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(200,90,8,.15);
+  border: 1px solid rgba(200,90,8,.35);
+  color: #F4965A;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: heroFadeUp .7s .1s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  max-width: 680px;
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: heroFadeUp .7s .2s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.65);
+  max-width: 520px;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: heroFadeUp .7s .3s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: heroFadeUp .7s .4s cubic-bezier(.16,1,.3,1) forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s, transform .15s, box-shadow .15s;
+}
+.btn-primary:hover { background: var(--accent-h); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(200,90,8,.35); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+.hero-badges {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: heroFadeUp .7s .5s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hbadge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .83rem;
+  color: rgba(255,255,255,.5);
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ─── TRUST BAR ─── */
+.trust-bar {
+  background: var(--accent-2);
+  border-bottom: 1px solid #F2DDCC;
+  padding: 16px 24px;
+  overflow: hidden;
+}
+.trust-bar-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.titem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .83rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ─── SHARED SECTION ─── */
+section { padding: 80px 24px; }
+.section-inner { max-width: var(--max); margin: 0 auto; }
+.section-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 7px; }
+.section-title { font-family: var(--font-head); font-size: clamp(1.8rem, 3.5vw, 2.55rem); font-weight: 800; line-height: 1.17; letter-spacing: -.02em; margin-bottom: 13px; }
+.section-sub { font-size: 1rem; color: var(--text-mid); max-width: 580px; line-height: 1.65; }
+.section-head { margin-bottom: 44px; }
+
+/* ─── SERVICES ─── */
+.services { background: var(--bg-alt); }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.scard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px 22px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  cursor: default;
+}
+.scard:hover { border-color: var(--accent); box-shadow: 0 8px 28px rgba(200,90,8,.1); transform: translateY(-3px); }
+.scard-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent-2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  transition: background .2s;
+}
+.scard:hover .scard-icon { background: var(--accent); }
+.scard:hover .scard-icon svg path,
+.scard:hover .scard-icon svg circle,
+.scard:hover .scard-icon svg polyline,
+.scard:hover .scard-icon svg line { stroke: #fff; }
+.scard h3 { font-family: var(--font-head); font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
+.scard p { font-size: .87rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 12px; }
+.scard ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.scard ul li { font-size: .82rem; color: var(--text-mid); display: flex; align-items: center; gap: 7px; }
+.scard ul li::before { content:''; display:inline-block; width:4px; height:4px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+
+/* ─── NO CALLOUT STRIP ─── */
+.callout-strip { background: var(--accent); color: #fff; padding: 48px 24px; }
+.callout-strip-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.callout-strip h2 { font-family: var(--font-head); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; max-width: 600px; line-height: 1.2; }
+.callout-strip h2 span { opacity: .7; }
+.btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--accent); padding: 14px 26px; border-radius: var(--radius); font-weight: 700; text-decoration: none; font-size: 1rem; transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+.btn-white:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+
+/* ─── STATS ─── */
+.stats { background: var(--bg-dark); color: #fff; padding: 64px 24px; }
+.stats-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; text-align: center; }
+.stat-num { font-family: var(--font-head); font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; margin-bottom: 7px; color: #fff; }
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: .84rem; color: rgba(255,255,255,.55); font-weight: 500; }
+.stat-div { border-left: 1px solid rgba(255,255,255,.1); }
+
+/* ─── REVIEWS ─── */
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.rcard {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 20px;
+  transition: box-shadow .2s;
+}
+.rcard:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+.rcard-stars { display: flex; gap: 2px; margin-bottom: 12px; }
+.rcard-service {
+  display: inline-block;
+  background: var(--accent-2);
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.rcard-text { font-size: .92rem; color: var(--text); line-height: 1.65; margin-bottom: 16px; }
+.rcard-foot { display: flex; align-items: center; justify-content: space-between; }
+.rname { font-size: .84rem; font-weight: 700; color: var(--text); }
+.rloc { font-size: .77rem; color: var(--text-muted); }
+.rbadge { font-size: .72rem; font-weight: 600; color: var(--text-muted); background: var(--border); padding: 3px 9px; border-radius: 100px; }
+.reviews-cta { text-align: center; margin-top: 28px; }
+.reviews-cta a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 20px; color: var(--text-mid); text-decoration: none; font-weight: 600; font-size: .87rem; transition: border-color .15s, color .15s; }
+.reviews-cta a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── AREAS ─── */
+.areas { background: var(--bg-alt); }
+.areas-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.area-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+.area-pill:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(200,90,8,.08); }
+.area-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ─── CONTACT ─── */
+.contact { background: var(--bg); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.cinfo-head { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; margin-bottom: 24px; letter-spacing: -.01em; }
+.citem { display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-start; }
+.cicon { width: 42px; height: 42px; background: var(--accent-2); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.clabel { font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 2px; }
+.cval { font-size: .93rem; color: var(--text); font-weight: 500; }
+.cval a { color: var(--accent); text-decoration: none; font-weight: 700; }
+.contact-form {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+}
+.form-title { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; }
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: .8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; }
+.form-row input, .form-row textarea, .form-row select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: .93rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+  outline: none;
+  appearance: none;
+}
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200,90,8,.1);
+}
+.form-row textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.form-submit:hover { background: var(--accent-h); transform: translateY(-1px); }
+
+/* ─── FOOTER ─── */
+footer { background: var(--bg-dark); color: rgba(255,255,255,.45); padding: 48px 24px 28px; }
+.footer-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 36px; }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.footer-logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.footer-logo-text { font-family: var(--font-head); font-size: .88rem; font-weight: 800; color: rgba(255,255,255,.9); line-height: 1.2; }
+.footer-logo-text span { display: block; font-size: .68rem; font-weight: 500; color: rgba(255,255,255,.4); }
+.footer-desc { font-size: .84rem; line-height: 1.65; margin-bottom: 18px; }
+.footer-col h4 { font-family: var(--font-head); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.85); margin-bottom: 14px; }
+.footer-col a { display: block; font-size: .84rem; color: rgba(255,255,255,.4); text-decoration: none; margin-bottom: 7px; transition: color .15s; }
+.footer-col a:hover { color: rgba(255,255,255,.8); }
+.footer-bottom { max-width: var(--max); margin: 0 auto; border-top: 1px solid rgba(255,255,255,.09); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; font-size: .78rem; flex-wrap: wrap; gap: 12px; }
+.gas-safe-badge { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,.05); border-radius: 6px; padding: 6px 12px; font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.55); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .stat-div { border-left: none; }
+  .areas-grid { grid-template-columns: repeat(2,1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .callout-strip-inner { justify-content: center; text-align: center; }
+}
+@media (max-width: 640px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero { padding: 80px 24px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="ebar">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="display:inline;vertical-align:middle;margin-right:5px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <strong>Available 24/7</strong>
+  <span class="dot">·</span>
+  No Call-Out Charge
+  <span class="dot">·</span>
+  Gas Safe Registered Engineers
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="logo-text">SW Heating &amp; Plumbing Crew<span>Gas Safe · South London</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#areas">Areas</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Get a Quote
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="#F4965A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      South London · Trading 8 Years
+    </div>
+    <h1>Gas, Heating &amp;<br>Plumbing — Done<br><em>Properly.</em></h1>
+    <p class="hero-sub">Boiler installations, central heating, emergency repairs and full plumbing services across SW2, SW4, SW11, SW19 and surrounding areas. Available 24/7 with no call-out charge.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Book a Free Quote
+      </a>
+      <a href="#services" class="btn-ghost">
+        View Services
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-badges">
+      <div class="hbadge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Gas Safe Registered
+      </div>
+      <div class="hbadge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        9.76/10 · 194 Reviews
+      </div>
+      <div class="hbadge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        No Call-Out Charge
+      </div>
+      <div class="hbadge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,.45)" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        City &amp; Guilds Level 3
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="titem slide-left s1">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Gas Safe Registered
+    </div>
+    <div class="titem slide-left s2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      9.76/10 · 194 Checkatrade Reviews
+    </div>
+    <div class="titem slide-left s3">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      24/7 Emergency Response
+    </div>
+    <div class="titem slide-left s4">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><line x1="12" y1="1" x2="12" y2="23" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      No Call-Out Charge
+    </div>
+    <div class="titem slide-left s5">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Free Estimates
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">Gas Safe registered engineers covering every aspect of heating and plumbing — from emergency boiler breakdowns to full central heating installations.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="scard fade-up s1">
+        <div class="scard-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Boiler Installation &amp; Servicing</h3>
+        <p>New boiler supply and fit, annual servicing, emergency repairs and breakdowns. All Gas Safe certified.</p>
+        <ul>
+          <li>Gas boiler installation</li>
+          <li>Annual boiler servicing &amp; repair</li>
+          <li>Emergency boiler breakdowns</li>
+          <li>Landlord Gas Safety (CP12)</li>
+        </ul>
+      </div>
+
+      <div class="scard fade-up s2">
+        <div class="scard-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Central Heating</h3>
+        <p>Full central heating installation, system upgrades, servicing and repairs. Smart thermostat integration available.</p>
+        <ul>
+          <li>Gas central heating installation</li>
+          <li>System servicing &amp; repair</li>
+          <li>Smart thermostat installation</li>
+          <li>Power flushing</li>
+        </ul>
+      </div>
+
+      <div class="scard fade-up s3">
+        <div class="scard-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Emergency Repairs</h3>
+        <p>24/7 emergency response for central heating failures, burst pipes and urgent plumbing problems. No call-out charge.</p>
+        <ul>
+          <li>Emergency heating repair</li>
+          <li>Emergency plumber service</li>
+          <li>24/7 availability</li>
+          <li>No call-out charge</li>
+        </ul>
+      </div>
+
+      <div class="scard fade-up s4">
+        <div class="scard-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--accent)" stroke-width="1.9"/><path d="M5 12h14M12 5c-1.2 5.4-1.2 10.6 0 16" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </div>
+        <h3>General Plumbing</h3>
+        <p>Full range of domestic plumbing services from tap repairs to bathroom &amp; kitchen plumbing.</p>
+        <ul>
+          <li>Tap &amp; shower repair/installation</li>
+          <li>Blocked sinks, baths &amp; toilets</li>
+          <li>Bathroom &amp; kitchen plumbing</li>
+          <li>Water mains &amp; pipe work</li>
+        </ul>
+      </div>
+
+      <div class="scard fade-up s5">
+        <div class="scard-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="var(--accent)" stroke-width="1.9"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 12v3M10.5 13.5h3" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Radiator Work</h3>
+        <p>Installation, repair and replacement of radiators and thermostatic radiator valves across South London.</p>
+        <ul>
+          <li>Radiator installation</li>
+          <li>Radiator repair &amp; replacement</li>
+          <li>TRV installation &amp; repair</li>
+          <li>Thermal dynamics assessment</li>
+        </ul>
+      </div>
+
+      <div class="scard fade-up s6">
+        <div class="scard-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7V4M12 17v3M4 12h1M19 12h1" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Gas Appliances</h3>
+        <p>Installation and gas safety checks for cookers, hobs and fireplaces. All work Gas Safe certified.</p>
+        <ul>
+          <li>Gas cooker installation</li>
+          <li>Gas hob installation</li>
+          <li>Gas fireplace installation</li>
+          <li>Gas safety checks (CP12)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NO CALLOUT STRIP -->
+<div class="callout-strip">
+  <div class="callout-strip-inner">
+    <h2 class="fade-up">
+      Boiler broken at midnight?<br>
+      <span>We're available 24/7 — no call-out charge.</span>
+    </h2>
+    <a href="#contact" class="btn-white fade-up">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Get Help Now
+    </a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="fade-up s1">
+      <div class="stat-num"><span class="counter" data-target="194">0</span></div>
+      <div class="stat-label">Verified Reviews</div>
+    </div>
+    <div class="stat-div fade-up s2">
+      <div class="stat-num">9.76<span style="font-size:1.5rem">/10</span></div>
+      <div class="stat-label">Checkatrade Rating</div>
+    </div>
+    <div class="stat-div fade-up s3">
+      <div class="stat-num"><span class="counter" data-target="8">0</span>+</div>
+      <div class="stat-label">Years Trading</div>
+    </div>
+    <div class="stat-div fade-up s4">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">No Call-Out Charge</div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="section-label">Customer Reviews</p>
+      <h2 class="section-title">What Customers Say</h2>
+      <p class="section-sub">194 verified reviews on Checkatrade. Here's what a few recent customers said about Naz and the team.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="rcard fade-up s1">
+        <div class="rcard-stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="rcard-service">Boiler Servicing</span>
+        <p class="rcard-text">"Amazing service from Ali &amp; Naz. I've had these guys out a few times now for gas safety certs and boiler services. Great workmanship, affordable and reliable — great all round."</p>
+        <div class="rcard-foot">
+          <div>
+            <div class="rname">Verified Customer</div>
+            <div class="rloc">SW2 · August 2025</div>
+          </div>
+          <span class="rbadge">Checkatrade</span>
+        </div>
+      </div>
+      <div class="rcard fade-up s2">
+        <div class="rcard-stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="rcard-service">Radiator Repair</span>
+        <p class="rcard-text">"Excellent service from Naz. He arrived on time, carefully tested the new radiator valve before fitting it, and made sure everything was working perfectly once the job was done. Very professional and reliable."</p>
+        <div class="rcard-foot">
+          <div>
+            <div class="rname">Stanislas H.</div>
+            <div class="rloc">SW19 · August 2025</div>
+          </div>
+          <span class="rbadge">Checkatrade</span>
+        </div>
+      </div>
+      <div class="rcard fade-up s3">
+        <div class="rcard-stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="rcard-service">Emergency Plumbing</span>
+        <p class="rcard-text">"The speed with which Naz responded to my call and turned up was amazing. Fixing a leaking radiator and rerouting a condensate pipe — done swiftly, with minimal fuss. I usually find this kind of thing stressful but this was a very good experience."</p>
+        <div class="rcard-foot">
+          <div>
+            <div class="rname">Verified Customer</div>
+            <div class="rloc">SW11 · July 2025</div>
+          </div>
+          <span class="rbadge">Checkatrade</span>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta fade-up">
+      <a href="https://www.checkatrade.com/trades/swheatingandplumbingcrewltd" target="_blank" rel="noopener">
+        See all 194 reviews on Checkatrade
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="areas" id="areas">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="section-label">Coverage</p>
+      <h2 class="section-title">Areas We Cover</h2>
+      <p class="section-sub">Based in SW4, we cover South West and South London — if you're nearby, we can help.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-pill fade-up s1"><div class="area-dot"></div>SW2 · Brixton</div>
+      <div class="area-pill fade-up s2"><div class="area-dot"></div>SW4 · Clapham</div>
+      <div class="area-pill fade-up s3"><div class="area-dot"></div>SW11 · Battersea</div>
+      <div class="area-pill fade-up s4"><div class="area-dot"></div>SW19 · Wimbledon</div>
+      <div class="area-pill fade-up s1"><div class="area-dot"></div>SW9 · Stockwell</div>
+      <div class="area-pill fade-up s2"><div class="area-dot"></div>SW12 · Balham</div>
+      <div class="area-pill fade-up s3"><div class="area-dot"></div>SW16 · Streatham</div>
+      <div class="area-pill fade-up s4"><div class="area-dot"></div>SE · South East London</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Book a Free Quote</h2>
+      <p class="section-sub">No call-out charge, no obligation. Get in touch and we'll get back to you as soon as possible — usually same day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="cinfo-head">Contact Details</div>
+        <div class="citem">
+          <div class="cicon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="clabel">Phone / WhatsApp</div>
+            <div class="cval"><a href="https://www.checkatrade.com/trades/swheatingandplumbingcrewltd">Contact via Checkatrade</a></div>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="cicon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="var(--accent)" stroke-width="1.9"/><circle cx="12" cy="10" r="3" stroke="var(--accent)" stroke-width="1.9"/></svg>
+          </div>
+          <div>
+            <div class="clabel">Based In</div>
+            <div class="cval">Edgeley Road, Clapham, London SW4</div>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="cicon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--accent)" stroke-width="1.9"/><path d="M12 6v6l4 2" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="clabel">Availability</div>
+            <div class="cval">24/7 including weekends &amp; bank holidays</div>
+          </div>
+        </div>
+        <div class="citem">
+          <div class="cicon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="clabel">Accreditations</div>
+            <div class="cval">Gas Safe Registered · City &amp; Guilds Level 3 · CITB</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-title">Send Us a Message</div>
+        <div class="form-row">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Smith">
+        </div>
+        <div class="form-row">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="07700 900 000">
+        </div>
+        <div class="form-row">
+          <label>Service Needed</label>
+          <select>
+            <option>Boiler Installation / Repair</option>
+            <option>Central Heating</option>
+            <option>Emergency Repair</option>
+            <option>Gas Safety Check (CP12)</option>
+            <option>Radiator Work</option>
+            <option>General Plumbing</option>
+            <option>Gas Appliance Installation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Message</label>
+          <textarea placeholder="Briefly describe the job or issue..."></textarea>
+        </div>
+        <button class="form-submit" type="button">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="footer-logo-text">SW Heating &amp; Plumbing Crew<span>Ltd · South London</span></div>
+      </div>
+      <p class="footer-desc">Gas Safe registered heating and plumbing engineers, serving South West London for over 8 years. Available 24/7 — no call-out charge.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Boiler Installation</a>
+      <a href="#services">Central Heating</a>
+      <a href="#services">Emergency Repairs</a>
+      <a href="#services">General Plumbing</a>
+      <a href="#services">Radiator Work</a>
+      <a href="#services">Gas Appliances</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#reviews">Reviews</a>
+      <a href="#areas">Areas Covered</a>
+      <a href="#contact">Get a Quote</a>
+      <a href="https://www.checkatrade.com/trades/swheatingandplumbingcrewltd" target="_blank" rel="noopener">Checkatrade Profile</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SW Heating &amp; Plumbing Crew Ltd. All rights reserved.</span>
+    <div class="gas-safe-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="rgba(255,255,255,.55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Gas Safe Registered
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── INTERSECTION OBSERVER ───
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      // Trigger counter if needed
+      if (e.target.querySelector('.counter')) {
+        e.target.querySelectorAll('.counter').forEach(animateCounter);
+      }
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+document.querySelectorAll('.fade-up, .fade-in, .slide-left').forEach(el => io.observe(el));
+
+// ─── COUNTER ANIMATION ───
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 1800;
+  const start = performance.now();
+  const update = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target);
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(update);
+}
+
+// Also observe stats section
+const statsIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      statsIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const statsEl = document.querySelector('.stats');
+if (statsEl) statsIO.observe(statsEl);
+
+// ─── CONTACT FORM ───
+document.querySelector('.form-submit').addEventListener('click', () => {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#2A7A3B';
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+  }, 3000);
+});
+</script>
+
+</body>
+</html>
